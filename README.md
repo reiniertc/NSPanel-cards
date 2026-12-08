@@ -64,7 +64,7 @@ It starts with installing these cards.
 | `custom:nspanel-status-card` | Doors, windows, locks, leaks. Quiet when all is well; with `only_problems` the usual state of the card is empty. |
 | `custom:nspanel-weather-card` | Current conditions and a short forecast. |
 | `custom:nspanel-clock-card` | Time, date, and an optional line from any entity. For the page a panel idles on. |
-| `custom:nspanel-markdown-card` | Your own text in Markdown, with Home Assistant templates rendered by HA. Added in this fork. |
+| `custom:nspanel-markdown-card` | Your own text in Markdown, with Home Assistant templates rendered by HA. |
 | `custom:nspanel-probe-card` | Diagnostics. Prints viewport, devicePixelRatio, WebView version and CSS feature support, read straight off the glass. |
 
 ## Gestures
@@ -124,7 +124,7 @@ That rules out `color-mix()` and CSS nesting; neither is used.
 ### Manual
 
 1. Copy `dist/nspanel-cards.js` to `/config/www/nspanel-cards.js`
-2. Settings → Dashboards → ⋮ → Resources → `/local/nspanel-cards.js?v=0.15.1`, type
+2. Settings → Dashboards → ⋮ → Resources → `/local/nspanel-cards.js?v=0.15.0`, type
    **JavaScript module**
 
 Home Assistant caches `/local/` hard. Bump the `?v=` when you update, or you will be looking at
