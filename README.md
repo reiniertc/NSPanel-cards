@@ -64,6 +64,7 @@ It starts with installing these cards.
 | `custom:nspanel-status-card` | Doors, windows, locks, leaks. Quiet when all is well; with `only_problems` the usual state of the card is empty. |
 | `custom:nspanel-weather-card` | Current conditions and a short forecast. |
 | `custom:nspanel-clock-card` | Time, date, and an optional line from any entity. For the page a panel idles on. |
+| `custom:nspanel-markdown-card` | Your own text in Markdown, with Home Assistant templates rendered by HA. Added in this fork. |
 | `custom:nspanel-probe-card` | Diagnostics. Prints viewport, devicePixelRatio, WebView version and CSS feature support, read straight off the glass. |
 
 ## Gestures
@@ -123,7 +124,7 @@ That rules out `color-mix()` and CSS nesting; neither is used.
 ### Manual
 
 1. Copy `dist/nspanel-cards.js` to `/config/www/nspanel-cards.js`
-2. Settings → Dashboards → ⋮ → Resources → `/local/nspanel-cards.js?v=0.15.0`, type
+2. Settings → Dashboards → ⋮ → Resources → `/local/nspanel-cards.js?v=0.15.1`, type
    **JavaScript module**
 
 Home Assistant caches `/local/` hard. Bump the `?v=` when you update, or you will be looking at
@@ -890,6 +891,38 @@ No entity required. If you give it one, its state — or its `message` attribute
 a calendar puts the event title in — becomes the line under the date. That is the lower card
 in the weather picture above. `show_seconds: true` re-arms the timer every second instead of
 every minute; the panel can take it, but it is one more thing running.
+
+### Markdown
+
+```yaml
+type: custom:nspanel-markdown-card
+height: 300
+align: center
+transparent: true
+content: |
+  # Je vertrekt over {{ ((as_datetime(state_attr('timer.vertrektimer', 'finishes_at'))
+     - now()).total_seconds() / 60) | round(0, 'ceil') | int }} min
+  Alles uit, alarm aan, poort op slot
+```
+
+`content` is Markdown and may contain Jinja. Home Assistant renders the template
+(`render_template` over the websocket) and sends it again whenever an entity it reads
+changes, and once a minute when it reads `now()`; the card never evaluates a template itself.
+The Markdown is the part a panel tile can hold: `#`, `##`, `###` headings, `-`/`*` and `1.`
+lists, `---` rules, paragraphs (a single newline is a line break, as in HA's own markdown
+card), and `**bold**`, `*italic*`, `~~strike~~`, `` `code` ``. No tables, images, links or
+HTML. Text that does not fit the height is cut at the bottom.
+
+| Option | Default | |
+| --- | --- | --- |
+| `content` | `''` | Markdown, templates allowed |
+| `title`, `icon` | none | an optional header row |
+| `align` | `start` | `center` centres every block, across and down |
+| `transparent` | `false` | no card surface, for text straight on the page |
+| `accent` | text colour | heading and list-marker colour |
+
+The native app draws the same card, and draws Home Assistant's own `type: markdown` card as
+this one too (`text_only: true` there is `transparent: true` here).
 
 ### Shared options
 

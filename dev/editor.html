@@ -154,6 +154,7 @@ const ALL_CARDS = [
   ['nspanel-status-card', null],
   ['nspanel-weather-card', 'weather.home'],
   ['nspanel-clock-card', null],
+  ['nspanel-markdown-card', null],
 ];
 
 function syncReport() {
@@ -169,7 +170,8 @@ function syncReport() {
     document.body.appendChild(probe);
     const cfg = { type: 'custom:' + tag };
     if (entity) cfg.entity = entity;
-    if (!entity && tag.indexOf('clock') === -1 && tag.indexOf('swipe') === -1) cfg.entities = ['sensor.x'];
+    if (!entity && tag.indexOf('clock') === -1 && tag.indexOf('swipe') === -1 &&
+        tag.indexOf('markdown') === -1) cfg.entities = ['sensor.x'];
     if (tag.indexOf('swipe') !== -1) cfg.cards = [];
     try {
       probe.setConfig(cfg);
